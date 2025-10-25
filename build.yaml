@@ -1,0 +1,17 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        generate_for:
+          - lib/features/login/infrastructure/entities/response/login_response.dart
+          - lib/features/login/application/login_cubit.dart
+          - lib/core/base_response/api_response.dart
+          - lib/features/login/infrastructure/entities/request/login_request.dart
+          - lib/features/signup/infrastructure/entities/request/signup_request.dart
+          - lib/features/signup/infrastructure/entities/response/signup_response.dart
+      json_serializable:
+        generate_for:
+          - lib/features/login/infrastructure/entities/response/login_response.dart
+          - lib/features/login/infrastructure/entities/request/login_request.dart
+          - lib/features/signup/infrastructure/entities/request/signup_request.dart
+          - lib/features/signup/infrastructure/entities/response/signup_response.dart
