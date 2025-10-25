@@ -1,8 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:simple_auth/features/dashboard/presentation/screen/dashboard_screen.dart';
-import 'package:simple_auth/features/auth/login/presentation/screen/login_screen.dart';
-import 'package:simple_auth/features/auth/signup/presentation/screen/signup_screen.dart';
+
+import '../../features/login/presentation/screen/login_screen.dart';
+import '../../features/signup/presentation/screen/signup_screen.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(

@@ -1,12 +1,14 @@
 import 'package:dio/dio.dart';
-import 'package:simple_auth/core/config/dio_client.dart';
 import 'package:simple_auth/core/constants/api_constants.dart';
 import 'package:simple_auth/core/base_response/api_response.dart';
-import 'package:simple_auth/features/auth/signup/infrastructure/entities/request/signup_request.dart';
-import 'package:simple_auth/features/auth/signup/infrastructure/entities/response/signup_response.dart';
+
+import '../entities/request/signup_request.dart';
+import '../entities/response/signup_response.dart';
 
 class SignupRepository {
-  final Dio _dio = DioClient.instance;
+  final Dio _dio;
+
+  SignupRepository(this._dio);
 
   Future<ApiResponse<SignupResponse>> signup(SignupRequest request) async {
     try {

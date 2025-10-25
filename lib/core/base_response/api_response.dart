@@ -1,4 +1,3 @@
-// api_response.dart
 
 abstract class ApiResponse<T> {
   const ApiResponse();

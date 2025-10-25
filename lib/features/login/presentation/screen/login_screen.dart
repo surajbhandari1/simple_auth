@@ -5,21 +5,24 @@ import 'package:simple_auth/core/base_response/api_response.dart';
 import 'package:simple_auth/core/routes/app_routes.dart';
 import 'package:simple_auth/core/widgets/custom_snackbar.dart';
 import 'package:simple_auth/core/widgets/custom_text_button.dart';
-import 'package:simple_auth/features/auth/login/infrastructure/repository/login_repository.dart';
-import 'package:simple_auth/features/auth/login/presentation/widget/login_form.dart';
+
+import 'package:simple_auth/features/auth/application/auth_cubit.dart';
 
 import '../../application/login_cubit.dart';
 import '../../infrastructure/entities/response/login_response.dart';
+import '../../infrastructure/repository/login_repository.dart';
+import '../widget/login_form.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final authCubit = BlocProvider.of<AuthCubit>(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Login')),
       body: BlocProvider(
-        create: (context) => LoginCubit(LoginRepository()),
+        create: (context) => LoginCubit(LoginRepository(authCubit.dio), authCubit),
         child: BlocConsumer<LoginCubit, ApiResponse<LoginResponse>>(
           listener: (context, state) {
             if (state is Success<LoginResponse>) {
@@ -55,8 +58,7 @@ class LoginScreen extends StatelessWidget {
                 ],
               ),
             );
-          },
-        ),
+          },      ),
       ),
     );
   }

@@ -1,8 +1,10 @@
 import 'package:bloc/bloc.dart';
 import 'package:simple_auth/core/base_response/api_response.dart';
-import 'package:simple_auth/features/auth/signup/infrastructure/entities/request/signup_request.dart';
-import 'package:simple_auth/features/auth/signup/infrastructure/entities/response/signup_response.dart';
-import 'package:simple_auth/features/auth/signup/infrastructure/repository/signup_repository.dart';
+
+import '../infrastructure/entities/request/signup_request.dart';
+import '../infrastructure/entities/response/signup_response.dart';
+import '../infrastructure/repository/signup_repository.dart';
+
 
 class SignupCubit extends Cubit<ApiResponse<SignupResponse>> {
   final SignupRepository _signupRepository;
